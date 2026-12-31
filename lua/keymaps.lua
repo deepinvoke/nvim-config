@@ -10,7 +10,15 @@ vim.keymap.set('n', '<C-l>', '<C-w>l', { noremap = true, silent = true })
 vim.g.mapleader = ','
 
 -- Basic File Operations
-vim.keymap.set('n', '<leader>t', ':source ~/.config/nvim/init.lua<CR>', { noremap = true, silent = true })
+vim.keymap.set('n', '<leader>t', function()
+    -- require() caches modules, so clear them to pick up edits.
+    -- autocmds is left out: running it again would register duplicates.
+    for _, name in ipairs({ 'settings', 'keymaps', 'themes', 'highlights' }) do
+        package.loaded[name] = nil
+    end
+    vim.cmd('source ~/.config/nvim/init.lua')
+    print('Config reloaded')
+end, { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>w', ':w<CR>', { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>wa', ':wa<CR>', { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>wqa', ':wqa<CR>', { noremap = true, silent = true })
@@ -52,19 +60,6 @@ vim.keymap.set('i', '<leader>{', '{}<Left>', { noremap = true, silent = true })
 vim.keymap.set('i', '<leader>[', '[]<Left>', { noremap = true, silent = true })
 vim.keymap.set('i', '<leader><CR>', '<CR><up><esc>A', { noremap = true, silent = true })
 
--- Toggle Line Comment
-vim.keymap.set('n', '<leader>3', function()
-    local lnum = vim.fn.line('.')
-    local line = vim.fn.getline(lnum)
-
-    if line:match('^%s*#%s?') then
-        line = line:gsub('^%s*#', '', 1)
-    else
-        line = '#' .. line
-    end
-
-    vim.fn.setline(lnum, line)
-end, { silent = true, desc = 'Toggle comment (normal)' })
 
 -------------------
 -- TMUX INTEGRATION
