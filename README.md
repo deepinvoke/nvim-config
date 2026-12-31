@@ -51,7 +51,9 @@ This configuration prioritizes speed and standard functionality over heavy plugi
 | `<leader>wqa` | Save all and quit |
 | `<leader>e` | Open Netrw (File Explorer) |
 | `<leader>sp` | Toggle Spell Check |
-| `<leader>3` | Toggle Comment (Line) |
+| `gcc` | Toggle Comment (Line, built-in) |
+| `gc` (Visual) | Toggle Comment (Selection, built-in) |
+| `<leader>t` | Reload Config (except `autocmds`) |
 
 ### View & Navigation
 | Key | Action |
@@ -79,7 +81,7 @@ This configuration prioritizes speed and standard functionality over heavy plugi
 Currently defaults to **Wildcharm**. Can be changed in `lua/themes/init.lua`.
 
 ## 📋 Requirements
-*   **Neovim** (>= 0.8.0 recommended)
+*   **Neovim** (>= 0.10, for built-in commenting)
 *   **Tmux** (for integration features)
 *   **xclip** (for system clipboard support)
 

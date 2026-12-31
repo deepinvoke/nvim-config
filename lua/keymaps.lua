@@ -60,7 +60,6 @@ vim.keymap.set('i', '<leader>{', '{}<Left>', { noremap = true, silent = true })
 vim.keymap.set('i', '<leader>[', '[]<Left>', { noremap = true, silent = true })
 vim.keymap.set('i', '<leader><CR>', '<CR><up><esc>A', { noremap = true, silent = true })
 
-
 -------------------
 -- TMUX INTEGRATION
 -------------------
