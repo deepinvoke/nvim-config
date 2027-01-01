@@ -36,7 +36,7 @@ This configuration prioritizes speed and standard functionality over heavy plugi
 
 2.  **Clone the repository:**
     ```bash
-    git clone https://github.com/naverdocker/nvim-config.git ~/.config/nvim
+    git clone https://github.com/deepinvoke/nvim-config.git ~/.config/nvim
     ```
 
 ## ⌨️ Keymaps
